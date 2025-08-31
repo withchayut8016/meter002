@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>จดมิเตอร์ไฟ</title>
+    <style>
+        body { font-family: Arial; text-align: center; }
+        select, input, button { margin: 10px; padding: 5px; }
+        #result { margin-top: 20px; color: red; }
+        table { margin: 20px auto; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+        th { background-color: #f2f2f2; }
+    </style>
+    <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+    <h1>จดมิเตอร์ไฟ by หูเต๋า</h1>
+    <form onsubmit="event.preventDefault(); saveAndPrintBill();">
+        <label>เลือกห้อง:</label>
+        <select id="room" onchange="loadLastMeter()">
+            <option value="">-- เลือกห้อง --</option>
+            <option value="101 เจ้าอาวาส">101 เจ้าอาวาส</option>
+            <option value="102 พระครูสังฆรักษ์ทรงศักดิ์ ธมฺมกาโม">102 พระครูสังฆรักษ์ทรงศักดิ์ ธมฺมกาโม</option>
+            <option value="103 พระรุ่งตะวัน ปุญฺญพโล">103 พระรุ่งตะวัน ปุญฺญพโล</option>
+            <option value="104 พระประหยัด ฐิตธมฺโม">104 พระประหยัด ฐิตธมฺโม</option>
+            <option value="105 พระครูปลัดณัฐวุฒิ จกฺกธมฺโม">105 พระครูปลัดณัฐวุฒิ จกฺกธมฺโม</option>
+        </select><br>
+        <label>มิเตอร์เก่า:</label><input type="number" id="oldMeter" min="0" required><br>
+        <label>มิเตอร์ใหม่:</label><input type="number" id="newMeter" min="0" required><br>
+        <label>ยอดค้างชำระ:</label><input type="number" id="old" min="0" value="0" required><br>
+        <button type="submit">บันทึกและพิมพ์</button>
+    </form>
+    <h2>ประวัติการบันทึก</h2>
+    <label>เรียงตาม:</label>
+    <select id="sortBy" onchange="loadHistory()">
+        <option value="room">ห้อง</option>
+        <option value="month">เดือน</option>
+        <option value="bill">ค่าไฟ</option>
+    </select><br>
+    <table id="historyTable">
+        <thead>
+            <tr>
+                <th>เดือน</th>
+                <th>ปี</th>
+                <th>ห้อง</th>
+                <th>มิเตอร์เก่า</th>
+                <th>มิเตอร์ใหม่</th>
+                <th>หน่วยที่ใช้</th>
+                <th>ค่าไฟ</th>
+                <th>ค้างชำระ</th>
+                <th>รวมทั้งสิ้น</th>
+                <th>การจัดการ</th>
+            </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+    </table>
+    <button onclick="clearHistory()">ลบประวัติทั้งหมด</button>
+    <button onclick="exportHistory()">ดาวน์โหลดประวัติ</button>
+    <input type="file" id="importFile" accept=".json" onchange="importHistory(event)">
+    <div id="result"></div>
+    <script src="script.js"></script>
+</body>
+</html>
